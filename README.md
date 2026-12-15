@@ -2,8 +2,9 @@
 
 <div align="center">
 
-# 让你的简历，被 AI 看到
-### 让机会与人才自然相遇
+# 海珀网 HiPo Work MCP Server
+
+### 事业单位、公务员、教师、医护招聘信息汇总与订阅工具
 
 [![MCP Server](https://img.shields.io/badge/MCP-Server-blue)](https://modelcontextprotocol.io)
 [![OAuth 2.0](https://img.shields.io/badge/Auth-OAuth2.0-green)](https://oauth.net/2/)
@@ -11,31 +12,32 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![mcptry](https://mcptry.com/badge/io.github.sexylin/hipo-work)](https://mcptry.com/servers/io.github.sexylin/hipo-work)
 
-**官网：** [https://hipowork.com](https://hipowork.com) · [https://www.hipowork.com](https://www.hipowork.com)  
+**官网：** [https://hipowork.com](https://hipowork.com)  
 **远程 MCP 端点：** `https://mcp.hipowork.com/mcp`
 
 </div>
 
 ---
 
-## 🌟 平台理念
+## 🌟 平台定位
 
-在传统的招聘求职中，优秀的简历常常沉睡在静态文档或封闭的简历库中，被动等待关键词匹配。
+海珀网（HiPo Work）是事业单位、公务员、教师、医护**招聘信息汇总与检索工具**。
 
-**HiPo Work** 致力于改变这一现状：
-- **把简历沉淀为高精度语义资产**：通过 AI Agent 或平台解析，求职者的专业技能、独立项目、商业落地与工作成果被全量结构化并转化为语义向量。
-- **让你的简历被 AI 工具随时检索**：不管是 Claude Code、Cursor、OpenAI CodeX、Hermes Agent 还是各类企业自建招聘 Agent，都能在秒级通过 MCP 工具精准检索、评估与连接候选人。
-- **让机会与人才自然相遇**：不再需要海投或盲目筛选，由 Agent 充当智能助理，基于真实能力与项目深度实现招聘方与求职者的双向精准触达。
+- **汇总公开信息**：持续整理各招聘单位官方网站公开发布的公告，形成岗位、单位、地区、类别、人数、学历、截止日期和原文链接等结构化信息。
+- **按条件检索与订阅**：按城市、岗位类别与细分方向筛选，并通过邮件提醒订阅范围内的新公告。
+- **合规边界**：不提供职业中介、职业指导或简历代投服务，不参与任何招聘录用环节；所有信息以招聘单位官网原文为准。
+
+本仓库提供远程 MCP 接入能力，方便 Agent 客户端在授权后访问平台能力。
 
 ---
 
 ## 🔗 相关生态与公开仓库
 
-HiPo Work 提供了完整的 Agent 原生招聘生态，涵盖 MCP 协议服务、客户端命令行工具等：
+HiPo Work 生态仓库包括 MCP 协议服务、客户端命令行工具及相关服务：
 
 | 项目 / 平台 | 链接 | 说明 |
 |------------|------|------|
-| **官方网站** | [hipowork.com](https://hipowork.com) | 包含求职者中心、招聘方控制台、岗位发布与语义匹配演示 |
+| **官方网站** | [hipowork.com](https://hipowork.com) | 事业单位、公务员、教师、医护岗位汇总与订阅工具 |
 | **hipo-mcp**（本项目） | [github.com/sexylin/hipo-mcp](https://github.com/sexylin/hipo-mcp) | 远程 MCP 服务端，遵循 Model Context Protocol 标准，支持 OAuth 2.0 |
 | **hipowork-cli** | [github.com/sexylin/hipowork-cli](https://github.com/sexylin/hipowork-cli) | 客户端命令行工具集（PyPI: `pip install hipowork-cli`），提供 `hipo` / `hipowork-cli` 终端命令 |
 | **MCP Registry** | `io.github.sexylin/hipo-work` | MCP 官方 Registry 认证注册服务坐标 |
@@ -115,7 +117,7 @@ HiPo Work 采用安全的 **OAuth 2.0 授权码流程（PKCE S256）**，无需�
 |--------|------|
 | `import_resume` | **核心**：导入或更新求职者简历。由 Agent 本地解析结构化数据后传入，包含基础信息、工作经历、**独立项目经历（projects）**、教育背景、技能栈等，支持同时附带简历文件 Base64 存档 |
 | `upload_resume_attachment` | 单独为当前求职者上传或补交原始简历附件（PDF、DOCX、图片等 Base64 编码） |
-| `match_jobs_for_me` | 根据当前简历智能匹配所有在招岗位，返回按匹配度降序排列的岗位列表及评分明细（行业、技能年限、经历） |
+| `match_jobs_for_me` | 根据结构化求职资料检索或匹配岗位，返回岗位列表与匹配说明 |
 
 ### 招聘方（Employer）工具
 
