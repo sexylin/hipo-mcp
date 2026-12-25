@@ -1,7 +1,7 @@
 [project]
 name = "hipo-mcp"
 version = "0.4.1"
-description = "HiPo Work MCP Server — 事业单位/公务员/教师/医护岗位检索 + AI 招聘平台 MCP 接口（OAuth 2.0 认证）"
+description = "HiPo Work MCP Server — 按城市/岗位类别检索事业单位、公务员、教师、医护在招岗位（OAuth 2.0）"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
