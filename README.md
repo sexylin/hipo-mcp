@@ -109,7 +109,42 @@ HiPo Work 采用安全的 **OAuth 2.0 授权码流程（PKCE S256）**，无需�
 
 ---
 
+## ⚙️ 环境变量与自建部署
+
+远程服务已部署在 `https://mcp.hipowork.com/mcp`，直接接入无需自建。若需本地/私有部署：
+
+```bash
+pip install -e .
+uvicorn hipo_mcp.server:app --host 127.0.0.1 --port 8003
+# 或 stdio 模式（本地 MCP 客户端）
+hipo-mcp
+```
+
+| 环境变量 | 说明 |
+|---|---|
+| `HIPO_BACKEND_URL` | FlyBirds-backend 地址（OAuth exchange/refresh、`/auth/me`），默认 `http://127.0.0.1:8000` |
+| `HIPO_MCP_BASE_URL` | 本服务对外地址（OAuth 回调/元数据用），生产 `https://mcp.hipowork.com` |
+| `HIPO_JOBS_API_URL` | **JobHunter 岗位服务地址**（`search_jobs` / `jobs_meta` 用），默认 `http://127.0.0.1:8787` |
+| `MCP_INTERNAL_SECRET` | 内部服务密钥（三端共用：Backend / MCP / JobHunter）——MCP 调 Backend `/api/v1/auth/oauth/*` 与 JobHunter `/api/mcp/*` 都用它 |
+| `HIPO_REDIS_URL` | 可选。配置后 OAuth 状态与限流计数走 Redis（多 worker / 多副本必须配） |
+
+> 岗位检索的免费/订阅判定：MCP 用 OAuth 用户的邮箱调 JobHunter 的 `/api/mcp/jobs`，
+> JobHunter 按用户是否「已订阅」（有效会员或有效同类岗位订阅）决定返回全部还是前 3 条。
+
+---
+
 ## 🛠️ MCP 工具全集
+
+### 岗位检索工具（海珀网在招岗位）
+
+| 工具名 | 说明 |
+|--------|------|
+| `search_jobs` | **按城市 + 岗位类别检索在招岗位**。参数 `city` / `province` / `role`（类别或细分，如 `中小学教师`、`临床医师`）/ `keyword`（专科方向，如 `心内科`）/ `limit`。返回 `total`（匹配总数）、`subscribed`、`items`（标题/单位/城市/类别/学历/截止日期/原文链接） |
+| `jobs_meta` | 岗位库概览：在招岗位总数、各类别数量（`roleCounts`）、各城市数量（`cityCounts`，前 60） |
+
+> **免费 / 订阅差异**：未订阅用户调用 `search_jobs` 只返回**前 3 条**，并附带 `paywall` 提示（含 `subscribeUrl`、`message`）；已订阅用户（有效会员 / 有效同类岗位订阅）返回全部匹配岗位（受 `limit` 限制，最大 200）。
+>
+> 已订阅身份由 OAuth 用户的邮箱在 JobHunter 侧匹配判定（`/auth/me` 取 email → `/api/mcp/jobs` 校验）。
 
 ### 求职者（Candidate）工具
 
@@ -134,17 +169,6 @@ HiPo Work 采用安全的 **OAuth 2.0 授权码流程（PKCE S256）**，无需�
 | `market_analysis` | 查询特定技术栈、行业或城市的人才供需热度、平均经验分布及市场洞察 |
 | `get_stats` | 获取平台在招岗位总数、人才库活跃分布等全景统计 |
 
-### 岗位检索工具（海珀网在招岗位）
-
-| 工具名 | 说明 |
-|--------|------|
-| `search_jobs` | **按城市 + 岗位类别检索在招岗位**。参数 `city` / `province` / `role`（类别或细分，如 `中小学教师`、`临床医师`）/ `keyword`（专科方向，如 `心内科`）/ `limit`。返回 `total`（匹配总数）、`subscribed`、`items`（标题/单位/城市/类别/学历/截止日期/原文链接） |
-| `jobs_meta` | 岗位库概览：在招岗位总数、各类别数量（`roleCounts`）、各城市数量（`cityCounts`，前 60） |
-
-> **免费 / 订阅差异**：未订阅用户调用 `search_jobs` 只返回**前 3 条**，并附带 `paywall` 提示（含 `subscribeUrl`、`message`）；已订阅用户（有效会员 / 有效同类岗位订阅）返回全部匹配岗位（受 `limit` 限制，最大 200）。
->
-> 已订阅身份由 OAuth 用户的邮箱在 JobHunter 侧匹配判定（`/auth/me` 取 email → `/api/mcp/jobs` 校验）。
-
 ### 开放 / 认证工具
 
 | 工具名 | 说明 |
@@ -155,6 +179,11 @@ HiPo Work 采用安全的 **OAuth 2.0 授权码流程（PKCE S256）**，无需�
 ---
 
 ## 💡 典型 Agent 对话范式（开箱即用 Prompt）
+
+### 岗位检索示例：按城市 + 岗位类别查在招岗位
+> “帮我查一下成都的中小学教师岗位，看看有哪些在招的。”
+>
+> Agent 调用 `search_jobs(city="成都", role="中小学教师")`，返回匹配岗位列表（标题、招聘单位、城市、类别、学历要求、截止日期、原始公告链接）。
 
 ### 求职者示例：让 Agent 解析本地简历并导入平台
 > “请读取我本地的简历 `/path/to/my_resume.pdf`，提取我的工作经历、独立项目经历、技能与教育背景，调用 HiPo Work 的 `import_resume` 工具导入到平台，并附带上传原始附件。导入成功后帮我查询最匹配的岗位。”

@@ -1,12 +1,12 @@
 [project]
 name = "hipo-mcp"
-version = "0.3.3"
-description = "HiPo Work MCP Server — AI 招聘平台 MCP 接口（OAuth 2.0 认证）"
+version = "0.4.1"
+description = "HiPo Work MCP Server — 事业单位/公务员/教师/医护岗位检索 + AI 招聘平台 MCP 接口（OAuth 2.0 认证）"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Lin Tong", email = "sexylin2010@gmail.com" }]
-keywords = ["mcp", "mcp-server", "oauth2", "recruitment", "hiring", "ai-agent", "job-matching", "简历", "招聘"]
+keywords = ["mcp", "mcp-server", "oauth2", "recruitment", "hiring", "ai-agent", "job-matching", "jobs", "事业单位", "简历", "招聘"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",

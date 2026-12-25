@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sexylin/hipo-work",
   "title": "HiPo Work",
-  "description": "hipowork is an AI-agent recruitment platform for resume import,job publishing,candidate matching.",
+  "description": "HiPo Work (hipowork.com) MCP server — search China public-sector job postings (事业单位/公务员/教师/医护) by city and job category, plus resume import, job publishing and candidate matching.",
   "repository": {
     "url": "https://github.com/sexylin/hipo-mcp",
     "source": "github",

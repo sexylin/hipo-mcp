@@ -19,7 +19,7 @@
 
 Backend 与 MCP 必须配置同一组签名和内部服务密钥；真实值只能放在服务端环境变量或密钥管理系统中：
 
-Backend：
+Backend（FlyBirds-backend）：
 
 ```text
 OAUTH_SIGNING_KEY=<随机高强度密钥>
@@ -27,13 +27,25 @@ OAUTH_AUDIENCE=hipo-work
 MCP_INTERNAL_SECRET=<随机高强度内部服务密钥>
 ```
 
-MCP：
+MCP（hipo-mcp）：
 
 ```text
 HIPO_BACKEND_URL=http://127.0.0.1:8000
 MCP_INTERNAL_SECRET=<与 Backend 相同的内部服务密钥>
 HIPO_MCP_BASE_URL=https://mcp.hipowork.com
+HIPO_JOBS_API_URL=http://127.0.0.1:8787   # JobHunter 岗位服务（/opt/hipo-jobs）
 ```
+
+JobHunter（`/opt/hipo-jobs`，端口 8787）—— 岗位检索工具（`search_jobs` / `jobs_meta`）走它的内部接口：
+
+```text
+MCP_INTERNAL_SECRET=<与 Backend、MCP 相同的内部服务密钥>
+```
+
+> 三个服务共用同一个 `MCP_INTERNAL_SECRET`：
+> MCP → Backend 用它调 `/api/v1/auth/oauth/*`；
+> MCP → JobHunter 用它调 `/api/mcp/jobs`（`X-MCP-Internal-Secret` 头）。
+> JobHunter 用请求里透传的 OAuth 用户邮箱判定是否已订阅（未订阅仅返回前 3 条）。
 
 `OAUTH_SIGNING_KEY` 必须与 Backend 和 MCP 实际使用的签名方案一致。当前 MCP 通过 Backend 的 exchange/refresh 接口获得 Token，不应自行生成用户 Token。
 
