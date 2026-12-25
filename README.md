@@ -107,29 +107,8 @@ HiPo Work 采用安全的 **OAuth 2.0 授权码流程（PKCE S256）**，无需�
    - 输入邮箱并验证（若在官网 [hipowork.com](https://hipowork.com) 已登录，则直接显示**「确认授权」**一键放行）；
    - 授权完成后 Token 自动安全持久化，Agent 无缝继续执行任务。
 
----
-
-## ⚙️ 环境变量与自建部署
-
-远程服务已部署在 `https://mcp.hipowork.com/mcp`，直接接入无需自建。若需本地/私有部署：
-
-```bash
-pip install -e .
-uvicorn hipo_mcp.server:app --host 127.0.0.1 --port 8003
-# 或 stdio 模式（本地 MCP 客户端）
-hipo-mcp
-```
-
-| 环境变量 | 说明 |
-|---|---|
-| `HIPO_BACKEND_URL` | FlyBirds-backend 地址（OAuth exchange/refresh、`/auth/me`），默认 `http://127.0.0.1:8000` |
-| `HIPO_MCP_BASE_URL` | 本服务对外地址（OAuth 回调/元数据用），生产 `https://mcp.hipowork.com` |
-| `HIPO_JOBS_API_URL` | **JobHunter 岗位服务地址**（`search_jobs` / `jobs_meta` 用），默认 `http://127.0.0.1:8787` |
-| `MCP_INTERNAL_SECRET` | 内部服务密钥（三端共用：Backend / MCP / JobHunter）——MCP 调 Backend `/api/v1/auth/oauth/*` 与 JobHunter `/api/mcp/*` 都用它 |
-| `HIPO_REDIS_URL` | 可选。配置后 OAuth 状态与限流计数走 Redis（多 worker / 多副本必须配） |
-
-> 岗位检索的免费/订阅判定：MCP 用 OAuth 用户的邮箱调 JobHunter 的 `/api/mcp/jobs`，
-> JobHunter 按用户是否「已订阅」（有效会员或有效同类岗位订阅）决定返回全部还是前 3 条。
+> 岗位检索的免费/订阅判定：MCP 用 OAuth 用户的邮箱在服务端校验订阅状态，
+> 决定返回全部还是前 3 条。
 
 ---
 
